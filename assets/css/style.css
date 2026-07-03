@@ -1,0 +1,66 @@
+/**
+ * TechLearn Connect - Shared CSS
+ * Tailwindのutilityで表現しきれない部分（フォント読み込み、キーフレームアニメーション、
+ * カスタムスクロールバー等）のみをここに定義する。
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.font-display {
+  font-family: "Sora", "Noto Sans JP", sans-serif;
+}
+
+/* ---- モーダル用フェード＆スケールアニメーション ---- */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop-in 0.2s ease-out forwards;
+}
+
+.animate-modal-panel {
+  animation: modal-panel-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- カード用ホバートランジション（transitionはTailwindでも可だが明示） ---- */
+.card-hover-transition {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ---- reduced motion対応 ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-backdrop,
+  .animate-modal-panel {
+    animation: none;
+  }
+  .card-hover-transition {
+    transition: none;
+  }
+}
+
+/* ---- キーボードフォーカス可視化 ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1E2749;
+  outline-offset: 2px;
+}

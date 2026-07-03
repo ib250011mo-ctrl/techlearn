@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>講師詳細 | TechLearn Connect</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-cream text-navy-900 font-body antialiased">
+
+<!-- ============ Header ============ -->
+<header class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-navy-100">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-display font-bold text-lg text-navy-700">
+      <span class="w-8 h-8 rounded-lg bg-navy-700 text-cream flex items-center justify-center text-sm">TL</span>
+      TechLearn Connect
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navy-600">
+      <a href="index.html#why" class="hover:text-coral-500 transition-colors">選ばれる理由</a>
+      <a href="index.html#how" class="hover:text-coral-500 transition-colors">ご利用の流れ</a>
+      <a href="teachers.html" class="hover:text-coral-500 transition-colors">講師を探す</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-5">
+      <span id="auth-slot" class="flex items-center gap-4 text-sm"></span>
+      <a href="teachers.html#register"
+         class="inline-flex items-center px-4 py-2 rounded-full border border-navy-700 text-navy-700 text-sm font-semibold hover:bg-navy-700 hover:text-cream transition-colors">
+        講師として登録する
+      </a>
+    </div>
+    <!-- モバイル用の簡易CTA（画面が狭い時はナビの代わりにこれだけ表示） -->
+    <div class="md:hidden flex items-center gap-2.5">
+      <span id="auth-slot-mobile" class="text-xs"></span>
+      <a href="teachers.html"
+         class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-coral-500 text-white text-xs font-semibold">
+        講師一覧
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Breadcrumb ============ -->
+<div class="max-w-6xl mx-auto px-5 md:px-8 pt-8">
+  <a href="teachers.html" class="inline-flex items-center gap-1.5 text-sm text-navy-400 hover:text-coral-500 transition-colors">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+    講師一覧に戻る
+  </a>
+</div>
+
+<!-- ============ Main Content (JSで描画) ============ -->
+<main id="detail-root" class="max-w-6xl mx-auto px-5 md:px-8 py-8">
+  <!-- 講師が見つからない場合のフォールバック -->
+  <div id="not-found" class="hidden text-center py-24">
+    <p class="font-display font-bold text-xl text-navy-900">講師情報が見つかりませんでした</p>
+    <p class="mt-2 text-sm text-navy-400">URLをご確認いただくか、講師一覧からお選びください。</p>
+    <a href="teachers.html" class="inline-block mt-6 px-5 py-2.5 rounded-full bg-coral-500 text-white text-sm font-semibold hover:bg-coral-600 transition-colors">
+      講師一覧を見る
+    </a>
+  </div>
+
+  <div id="detail-content" class="hidden grid lg:grid-cols-3 gap-8">
+
+    <!-- ---- 左カラム：プロフィール詳細 ---- -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- プロフィールヘッダー -->
+      <div class="bg-white rounded-xl2 shadow-card p-6 md:p-8">
+        <div class="flex items-start gap-5">
+          <div id="detail-avatar" class="w-16 h-16 rounded-full flex items-center justify-center text-white font-display font-bold text-xl shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <h1 id="detail-name" class="font-display text-2xl font-bold text-navy-900"></h1>
+              <span id="detail-rating" class="text-xs font-semibold text-amber-600 bg-amber-400/10 px-2 py-1 rounded-full"></span>
+              <button id="detail-favorite-btn" type="button"
+                class="w-8 h-8 rounded-full bg-cream hover:bg-navy-50 flex items-center justify-center transition-colors"
+                aria-label="お気に入りに追加・削除">
+                <svg id="detail-favorite-icon" class="w-4 h-4 text-navy-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                </svg>
+              </button>
+            </div>
+            <p id="detail-meta" class="mt-1 text-sm text-navy-400"></p>
+            <p id="detail-tagline" class="mt-4 text-navy-600 leading-relaxed"></p>
+            <div id="detail-skills" class="mt-4 flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- プロフィール本文 -->
+      <div class="bg-white rounded-xl2 shadow-card p-6 md:p-8">
+        <h2 class="font-display font-bold text-lg text-navy-900 mb-3">プロフィール</h2>
+        <p id="detail-bio" class="text-sm text-navy-600 leading-relaxed"></p>
+      </div>
+
+      <!-- 実績 -->
+      <div class="bg-white rounded-xl2 shadow-card p-6 md:p-8">
+        <h2 class="font-display font-bold text-lg text-navy-900 mb-4">経歴・登壇実績</h2>
+        <ul id="detail-achievements" class="space-y-3"></ul>
+      </div>
+
+      <!-- カリキュラム例 -->
+      <div class="bg-white rounded-xl2 shadow-card p-6 md:p-8">
+        <h2 class="font-display font-bold text-lg text-navy-900 mb-4">対応可能なカリキュラム例</h2>
+        <ul id="detail-curriculum" class="space-y-3"></ul>
+      </div>
+
+      <!-- 受講者の声 -->
+      <div class="bg-white rounded-xl2 shadow-card p-6 md:p-8">
+        <h2 class="font-display font-bold text-lg text-navy-900 mb-4">受講者の声</h2>
+        <div id="detail-reviews" class="space-y-4 mb-6"></div>
+
+        <div class="border-t border-navy-100 pt-6">
+          <p class="text-sm font-semibold text-navy-900 mb-3">レビューを投稿する</p>
+          <form id="review-form" novalidate class="space-y-3">
+            <div>
+              <label for="reviewName" class="block text-xs font-semibold text-navy-600 mb-1.5">お名前</label>
+              <input type="text" id="reviewName" placeholder="例）人事担当者" class="w-full px-3.5 py-2.5 rounded-lg border border-navy-100 bg-cream focus:bg-white focus:border-coral-500 outline-none transition-colors text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy-600 mb-1.5">評価</label>
+              <div id="review-star-input" class="flex gap-1"></div>
+            </div>
+            <div>
+              <label for="reviewComment" class="block text-xs font-semibold text-navy-600 mb-1.5">コメント <span class="text-coral-500">*</span></label>
+              <textarea id="reviewComment" rows="3" placeholder="研修の感想をご記入ください。" class="w-full px-3.5 py-2.5 rounded-lg border border-navy-100 bg-cream focus:bg-white focus:border-coral-500 outline-none transition-colors text-sm"></textarea>
+              <p id="review-error" class="field-error hidden text-xs text-coral-600 mt-1">コメントを入力してください。</p>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-navy-700 text-white text-sm font-semibold hover:bg-navy-600 transition-colors">
+              投稿する
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- 右カラム：お仕事依頼フォーム ---- -->
+    <div class="lg:col-span-1">
+      <div class="lg:sticky lg:top-24 bg-white rounded-xl2 shadow-card p-6 md:p-7">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="font-display font-bold text-lg text-navy-900">お仕事のご依頼</h2>
+        </div>
+        <p id="detail-price" class="text-sm text-navy-400 mb-5"></p>
+
+        <form id="contact-form" class="space-y-4" novalidate></form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 送信完了モーダル ============ -->
+<div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-5">
+  <div id="modal-backdrop" class="absolute inset-0 bg-navy-900/50 animate-modal-backdrop"></div>
+  <div class="relative bg-white rounded-xl2 shadow-card-hover max-w-sm w-full p-8 text-center animate-modal-panel">
+    <div class="w-14 h-14 mx-auto rounded-full bg-teal-50 flex items-center justify-center mb-5">
+      <svg class="w-7 h-7 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+    </div>
+    <h3 class="font-display font-bold text-lg text-navy-900">送信が完了しました</h3>
+    <p class="mt-2 text-sm text-navy-400 leading-relaxed">
+      お問い合わせありがとうございます。<br />講師からの返信をお待ちください。
+    </p>
+    <button id="modal-close" class="mt-6 w-full py-3 rounded-full bg-coral-500 text-white font-semibold hover:bg-coral-600 transition-colors">
+      閉じる
+    </button>
+  </div>
+</div>
+
+<!-- ============ ログイン必須モーダル（未ログイン時に詳細をブロック） ============ -->
+<div id="login-gate-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-5">
+  <div class="absolute inset-0 bg-navy-900/50 animate-modal-backdrop"></div>
+  <div class="relative bg-white rounded-xl2 shadow-card-hover max-w-sm w-full p-8 text-center animate-modal-panel">
+    <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/10 flex items-center justify-center mb-5">
+      <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 10-8 0v4h8z" />
+      </svg>
+    </div>
+    <h3 class="font-display font-bold text-lg text-navy-900">詳細を見るにはログインが必要です</h3>
+    <p class="mt-2 text-sm text-navy-400 leading-relaxed">
+      プロフィール詳細・実績・カリキュラム・受講者の声・依頼フォームをご覧いただくには、ログインまたは新規登録が必要です。
+    </p>
+    <div class="mt-6 flex flex-col gap-3">
+      <a id="login-gate-login-btn" href="login.html"
+        class="w-full py-3 rounded-full bg-navy-700 text-cream font-semibold hover:bg-navy-600 transition-colors">
+        ログイン
+      </a>
+      <a href="teachers.html#register"
+        class="w-full py-3 rounded-full border border-navy-700 text-navy-700 font-semibold hover:bg-navy-50 transition-colors">
+        新規登録
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Footer ============ -->
+<footer class="border-t border-navy-100 bg-white mt-10">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2 font-display font-bold text-navy-700">
+      <span class="w-7 h-7 rounded-lg bg-navy-700 text-cream flex items-center justify-center text-xs">TL</span>
+      TechLearn Connect
+    </a>
+    <nav class="flex items-center gap-6 text-sm text-navy-400">
+      <a href="teachers.html" class="hover:text-coral-500 transition-colors">講師を探す</a>
+      <a href="teachers.html#register" class="hover:text-coral-500 transition-colors">講師登録</a>
+      <a href="index.html#why" class="hover:text-coral-500 transition-colors">選ばれる理由</a>
+    </nav>
+    <p class="text-xs text-navy-400">&copy; 2026 TechLearn Connect（研修プロトタイプ）</p>
+  </div>
+</footer>
+
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/detail.js"></script>
+</body>
+</html>
